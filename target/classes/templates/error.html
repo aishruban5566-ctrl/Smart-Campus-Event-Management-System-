@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+    </nav>
+
+    <div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+        <div class="glass-panel text-center" style="width: 100%; max-width: 500px; border-color: rgba(239, 68, 68, 0.3);">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">⚠️</div>
+            <h2 class="mb-2" style="color: var(--danger);">Oops! Something went wrong.</h2>
+            <p class="text-secondary mb-4" th:text="${error != null ? error : 'We encountered an unexpected error.'}"></p>
+            
+            <button onclick="window.history.back()" class="btn btn-primary">Go Back</button>
+            <a href="/" class="btn btn-glass mt-4">Return Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Events | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links items-center flex gap-4">
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/events">Browse Events</a>
+            <a href="/student/my-events">My Events</a>
+            <a href="/student/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="flex justify-between items-center mb-4">
+            <h2>Campus Events</h2>
+            <form th:action="@{/student/events}" method="get" class="flex gap-2">
+                <input type="text" name="keyword" class="form-control" placeholder="Search events..." th:value="${param.keyword}" style="width: 250px;">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+        
+        <div th:if="${events.empty}" class="glass-panel">
+            <p class="text-secondary text-center">No events found matching your criteria.</p>
+        </div>
+        
+        <div class="event-grid">
+            <div th:each="event : ${events}" class="event-card">
+                 <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <h3 th:text="${event.title}"></h3>
+                    <span style="background: rgba(99, 102, 241, 0.2); color: var(--primary-color); padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.8rem; border: 1px solid var(--primary-color);" th:text="${event.type}"></span>
+                </div>
+                <div class="event-meta">
+                    <div style="margin-bottom: 0.3rem;">📅 <span th:text="${event.date}"></span></div>
+                    <div>📍 <span th:text="${event.location}"></span></div>
+                </div>
+                <p class="event-desc" th:text="${#strings.abbreviate(event.description, 80)}"></p>
+                <a th:href="@{/student/events/{id}(id=${event.id})}" class="btn btn-glass text-center" style="width: 100%;">Details & Register</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links"><a href="/student/login">Student Portal</a></div>
+    </nav>
+
+    <div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+        <div class="glass-panel" style="width: 100%; max-width: 400px; border-color: rgba(236, 72, 153, 0.3);">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span style="font-size: 3rem;">🛡️</span>
+                <h2 class="mt-2 text-center" style="color: var(--accent-color);">Admin Access</h2>
+            </div>
+            
+            <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+            <form th:action="@{/admin/login}" method="post">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #ec4899, #8b5cf6);">Identify</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

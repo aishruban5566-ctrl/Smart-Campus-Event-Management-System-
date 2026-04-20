@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Statistics | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar" style="background: rgba(15, 23, 42, 0.9);">
+        <a href="/" class="brand">CampusEvents <span style="font-size: 0.8rem; color: var(--accent-color);">ADMIN</span></a>
+        <div class="nav-links items-center flex gap-4">
+            <a href="/admin/dashboard" style="color: var(--accent-color);">Dashboard</a>
+            <a href="/admin/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="/admin/dashboard" class="text-secondary mb-4" style="display: inline-block; text-decoration: none;">&larr; Back to Dashboard</a>
+        
+        <div class="glass-panel text-center mb-4" style="background: linear-gradient(to right, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));">
+            <h2 th:text="${event.title}"></h2>
+            <p class="text-secondary mt-1" th:text="${event.date} + ' | ' + ${event.location}"></p>
+        </div>
+
+        <div class="flex gap-4 mb-4" style="flex-wrap: wrap;">
+            <div class="glass-panel text-center" style="flex: 1; min-width: 200px;">
+                <h3 class="text-secondary" style="font-size: 1.2rem;">Total Registrations</h3>
+                <div style="font-size: 4rem; font-weight: 700; color: var(--primary-color);" th:text="${registrationCount}"></div>
+            </div>
+            
+            <!-- We could calculate average rating here inside Thymeleaf, or via service, keeping it simple for now -->
+            <div class="glass-panel text-center" style="flex: 1; min-width: 200px;">
+                <h3 class="text-secondary" style="font-size: 1.2rem;">Total Feedbacks</h3>
+                <div style="font-size: 4rem; font-weight: 700; color: var(--accent-color);" th:text="${feedbacks.size()}"></div>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 0; overflow: hidden;">
+            <h3 style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border);">Feedback Received</h3>
+            
+            <div th:if="${feedbacks.empty}" style="padding: 2rem;" class="text-center text-secondary">
+                No feedback received yet.
+            </div>
+
+            <table th:unless="${feedbacks.empty}">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="fb : ${feedbacks}">
+                        <td style="font-weight: 500;" th:text="${fb.student.name}"></td>
+                        <td>
+                            <span style="color: #fbbf24; font-size: 1.2rem;" th:text="${'★'.repeat(fb.rating)}"></span>
+                            <span style="color: #4b5563; font-size: 1.2rem;" th:text="${'☆'.repeat(5 - fb.rating)}"></span>
+                        </td>
+                        <td th:text="${fb.comments}"></td>
+                        <td th:text="${#temporals.format(fb.submittedAt, 'yyyy-MM-dd')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

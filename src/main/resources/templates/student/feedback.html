@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Feedback | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links items-center flex gap-4">
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/events">Browse Events</a>
+            <a href="/student/my-events">My Events</a>
+            <a href="/student/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container" style="display: flex; justify-content: center; min-height: 70vh;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px;">
+            <a href="/student/my-events" class="text-secondary mb-4" style="display: inline-block; text-decoration: none;">&larr; Back to My Events</a>
+            
+            <h2 class="mb-2">Event Feedback</h2>
+            <p class="text-secondary mb-4">Sharing your feedback for <strong th:text="${event.title}" style="color: white;"></strong>.</p>
+
+            <form th:action="@{/student/feedback/{id}(id=${event.id})}" th:object="${feedback}" method="post">
+                <div class="form-group mb-4">
+                    <label>Overall Rating</label>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <label style="cursor: pointer;"><input type="radio" th:field="*{rating}" value="1"> 1 (Poor)</label>
+                        <label style="cursor: pointer;"><input type="radio" th:field="*{rating}" value="2"> 2</label>
+                        <label style="cursor: pointer;"><input type="radio" th:field="*{rating}" value="3"> 3</label>
+                        <label style="cursor: pointer;"><input type="radio" th:field="*{rating}" value="4"> 4</label>
+                        <label style="cursor: pointer;"><input type="radio" th:field="*{rating}" value="5"> 5 (Excellent)</label>
+                    </div>
+                    <span th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label for="comments">Your Comments</label>
+                    <textarea id="comments" th:field="*{comments}" class="form-control" placeholder="What did you like? What can be improved?"></textarea>
+                    <span th:if="${#fields.hasErrors('comments')}" th:errors="*{comments}" class="text-danger"></span>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links items-center flex gap-4">
+            <span style="color: var(--text-secondary);">Welcome, <span th:text="${session.studentName}" style="color: white; font-weight: 600;"></span></span>
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/events">Browse Events</a>
+            <a href="/student/my-events">My Events</a>
+            <a href="/student/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">Student Dashboard</h2>
+        
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div class="glass-panel mb-4">
+            <h3>Quick Actions</h3>
+            <div class="flex gap-4 mt-4">
+                <a href="/student/events" class="btn btn-primary">Find New Events</a>
+                <a href="/student/my-events" class="btn btn-glass">View My Registrations</a>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <h3 class="mb-2">Upcoming Highlights</h3>
+            <p class="text-secondary mb-4">Check out what's happening soon on campus.</p>
+            
+            <div th:if="${upcomingEvents.empty}">
+                <p class="text-secondary">No upcoming events right now.</p>
+            </div>
+            
+            <div class="event-grid">
+                <div th:each="event, iterStat : ${upcomingEvents}" th:if="${iterStat.index < 3}" class="event-card">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <h3 th:text="${event.title}"></h3>
+                        <span style="background: rgba(99, 102, 241, 0.2); color: var(--primary-color); padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.8rem; border: 1px solid var(--primary-color);" th:text="${event.type}"></span>
+                    </div>
+                    <div class="event-meta flex justify-between">
+                        <span th:text="${event.date}"></span>
+                        <span th:text="${event.department}"></span>
+                    </div>
+                    <p class="event-desc" th:text="${#strings.abbreviate(event.description, 100)}"></p>
+                    <a th:href="@{/student/events/{id}(id=${event.id})}" class="btn btn-glass text-center" style="width: 100%;">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

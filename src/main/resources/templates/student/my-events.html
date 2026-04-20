@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Events | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links items-center flex gap-4">
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/events">Browse Events</a>
+            <a href="/student/my-events">My Events</a>
+            <a href="/student/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">My Registered Events</h2>
+        
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div th:if="${registrations.empty}" class="glass-panel">
+            <p class="text-secondary text-center">You haven't registered for any events yet.</p>
+            <div class="text-center mt-4">
+                <a href="/student/events" class="btn btn-primary">Browse Events</a>
+            </div>
+        </div>
+
+        <div class="table-wrapper" th:unless="${registrations.empty}">
+            <div class="glass-panel" style="padding: 0; overflow: hidden;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Title</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Registered On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="reg : ${registrations}">
+                            <td style="font-weight: 500;" th:text="${reg.event.title}"></td>
+                            <td th:text="${reg.event.date}"></td>
+                            <td th:text="${reg.event.location}"></td>
+                            <td th:text="${#temporals.format(reg.registrationDate, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td>
+                                <a th:href="@{/student/feedback/{id}(id=${reg.event.id})}" class="btn btn-glass" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Give Feedback</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

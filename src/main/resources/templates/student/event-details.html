@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Details | CampusEvents</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    
+    <nav class="navbar">
+        <a href="/" class="brand">CampusEvents</a>
+        <div class="nav-links items-center flex gap-4">
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/events">Browse Events</a>
+            <a href="/student/my-events">My Events</a>
+            <a href="/student/logout" class="btn btn-glass" style="margin-left: 0;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="/student/events" class="text-secondary mb-4" style="display: inline-block; text-decoration: none;">&larr; Back to Events</a>
+        
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+        <div class="glass-panel">
+            <div class="flex justify-between items-center mb-4">
+                <h2 th:text="${event.title}" style="font-size: 2.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></h2>
+                <span style="background: rgba(236, 72, 153, 0.2); color: var(--accent-color); padding: 0.5rem 1rem; border-radius: 99px; font-weight: 600; border: 1px solid var(--accent-color);" th:text="${event.type}"></span>
+            </div>
+            
+            <div class="flex gap-4 mb-4 mt-4" style="flex-wrap: wrap;">
+                <div class="glass-panel" style="flex: 1; min-width: 200px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+                    <div class="text-secondary" style="font-size: 0.9rem;">Date</div>
+                    <div style="font-weight: 600;" th:text="${event.date}"></div>
+                </div>
+                <div class="glass-panel" style="flex: 1; min-width: 200px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📍</div>
+                    <div class="text-secondary" style="font-size: 0.9rem;">Location</div>
+                    <div style="font-weight: 600;" th:text="${event.location}"></div>
+                </div>
+                <div class="glass-panel" style="flex: 1; min-width: 200px; padding: 1.5rem; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏛️</div>
+                    <div class="text-secondary" style="font-size: 0.9rem;">Department</div>
+                    <div style="font-weight: 600;" th:text="${event.department}"></div>
+                </div>
+            </div>
+
+            <h3 class="mb-2 mt-4">About this Event</h3>
+            <p class="text-secondary mb-4" style="line-height: 1.8;" th:text="${event.description}"></p>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <div th:if="${isRegistered}">
+                    <button class="btn btn-glass" disabled style="opacity: 0.5; width: 100%; max-width: 300px;">Already Registered</button>
+                    <p class="text-success mt-2">✓ You are on the attendee list</p>
+                </div>
+                <div th:unless="${isRegistered}">
+                    <form th:action="@{/student/events/register/{id}(id=${event.id})}" method="post">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 300px; font-size: 1.1rem; padding: 1rem;">Confirm Registration</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
